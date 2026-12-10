@@ -1,6 +1,7 @@
 #This is packages we use  
 import os
 from dotenv import load_dotenv
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, Path, Depends, HTTPException, Query
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy import create_engine, Column, text, String, Integer,func
@@ -97,6 +98,12 @@ def get_db():
     
 #step 8 - create Firstapi app
 app = FastAPI()    
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
     
 #step 9 - Get one record/student_record
 #Depends(get_db): before running this endpoint,run get_db() function
