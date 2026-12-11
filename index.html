@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f15;--s1:#151721;--s2:#1c1f2c;--ln:#262a3a;--tx:#ebe9f5;--mu:#8b90a7;--ac:#9b8cff;--ac2:#c58bff;--ok:#5fe0b7;--bad:#ff7a8e;--r:14px;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 Manrope,system-ui,sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 85% -10%,#2a2150 0,transparent 60%),radial-gradient(700px 400px at -10% 10%,#1a2a3d 0,transparent 55%),var(--bg);min-height:100vh;background-attachment:fixed}
+h1,h2,.num{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 0 22px}
+.brand{display:flex;gap:14px;align-items:center}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;box-shadow:0 8px 24px #9b8cff40}
+.logo svg{width:22px;stroke:#14122a}
+h1{font-size:26px;line-height:1.15}.brand p{color:var(--mu);font-size:13px}
+.acts{display:flex;gap:10px;align-items:center}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:none}
+button,input,select{font:inherit;color:inherit}
+.btn,.ib,.pill{border:1px solid var(--ln);background:var(--s1);border-radius:10px;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn{padding:9px 16px;font-weight:600;font-size:14px}.ib{width:38px;height:38px;padding:0;flex:none}
+.btn:hover,.ib:hover,.pill:hover{border-color:#3b4163;background:var(--s2)}
+.btn.pri{background:linear-gradient(135deg,#8b7bff,#b47cff);border-color:transparent;color:#120f26;box-shadow:0 6px 20px #8b7bff33}
+.btn.pri:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.dng{background:#3a1520;border-color:#6a2a3b;color:#ffc0ca}
+.btn:disabled{opacity:.5;pointer-events:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pill{padding:7px 14px;font-size:13px;font-weight:600;border-radius:99px}.pill i{width:8px;height:8px;border-radius:50%;background:var(--mu)}
+.pill.live i{background:var(--ok);box-shadow:0 0 0 4px #5fe0b722}.pill.off i{background:var(--bad);box-shadow:0 0 0 4px #ff7a8e22}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:linear-gradient(180deg,var(--s1),#12131b);border:1px solid var(--ln);border-radius:var(--r);padding:18px 20px}
+.card small{color:var(--mu);font-size:13px;display:block}.num{font-size:34px;line-height:1.2;margin-top:2px}.card em{font-style:normal;color:var(--mu);font-size:12.5px}
+.dist{display:flex;height:8px;border-radius:9px;overflow:hidden;gap:2px;margin-top:14px;background:var(--s2)}.dist b{display:block;transition:flex .5s}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.inp{background:var(--s1);border:1px solid var(--ln);border-radius:10px;padding:9px 13px;min-width:0;transition:.18s;font-size:14px}
+.inp:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px #9b8cff26}
+.find{display:flex;gap:8px;flex:1 1 260px}.find .inp{flex:1}#fc{flex:1 1 180px}
+.list{border:1px solid var(--ln);border-radius:var(--r);background:var(--s1);overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) 56px minmax(120px,1.3fr) 56px 82px;gap:16px;align-items:center;padding:13px 20px;border-top:1px solid var(--ln);transition:background .15s}
+.row:first-child{border-top:0}.row:not(.hd):hover{background:#1a1d2a}
+.hd{color:var(--mu);font-size:13px;font-weight:600;padding:12px 20px;background:#12131b}.hd span[data-s]{cursor:pointer;user-select:none}.hd span[data-s]:hover,.hd .on{color:var(--tx)}
+.who{display:flex;gap:12px;align-items:center;min-width:0}.who div{min-width:0}.who b,.who small,.crs{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{color:var(--mu);font-size:12.5px}.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.mk{display:flex;align-items:center;gap:10px}.mk b{width:30px;font-variant-numeric:tabular-nums}.tr{flex:1;height:6px;border-radius:9px;background:var(--s2);overflow:hidden}.tr i{display:block;height:100%;border-radius:9px;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.gr{display:inline-grid;place-items:center;min-width:38px;height:26px;border-radius:8px;font-weight:700;font-size:13px}
+.ra{display:flex;gap:6px;justify-content:flex-end}.ra .ib{width:32px;height:32px;border-color:transparent;background:none}.ra .ib:hover{background:var(--s2)}.ra .ib.d:hover{color:var(--bad)}
+.row:not(.hd){animation:rise .35s both;animation-delay:calc(var(--i)*35ms)}
+.sk{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--s2),#262a3c,var(--s2));background-size:200%;animation:sh 1.2s infinite}
+.msg{padding:56px 20px;text-align:center;color:var(--mu)}.msg h2{color:var(--tx);font-size:20px;margin-bottom:6px}.msg .btn{margin-top:16px}
+.pg{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 48px;color:var(--mu);font-size:13.5px}
+.pn{display:flex;gap:6px;flex-wrap:wrap}.pn .btn{min-width:38px;height:38px;padding:0 10px}.pn .btn.on{background:var(--s2);border-color:var(--ac);color:var(--tx)}
+dialog{margin:auto;border:1px solid var(--ln);border-radius:18px;background:var(--s1);color:var(--tx);padding:0;width:min(520px,calc(100vw - 24px));box-shadow:0 30px 80px #000a}
+dialog[open]{animation:pop .22s cubic-bezier(.2,.9,.3,1.1)}dialog::backdrop{background:#05060acc;backdrop-filter:blur(6px)}
+dialog form>*{padding-inline:24px}dialog header{display:flex;justify-content:space-between;align-items:center;padding-block:20px 6px}dialog h2{font-size:21px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-block:14px}.f{display:block}.f.w{grid-column:1/-1}.f span{font-size:13px;color:var(--mu);font-weight:600;display:block;margin-bottom:5px}.f .inp{width:100%}
+.f em{color:var(--bad);font-size:12.5px;font-style:normal;display:block;min-height:0}.f .inp.bad{border-color:var(--bad)}.f .inp:disabled{opacity:.55}
+.fe{color:var(--bad);font-size:13.5px;padding-bottom:6px}dialog footer{display:flex;gap:10px;justify-content:flex-end;padding-block:12px 22px}
+.seg{display:flex;gap:6px;padding-block:14px 4px}.seg .btn{flex:1}.seg .btn.on{border-color:var(--ac);background:var(--s2)}
+.hint{color:var(--mu);font-size:13px;padding-block:4px 10px}
+#toasts{position:fixed;bottom:18px;right:18px;display:grid;gap:8px;z-index:99;max-width:calc(100vw - 36px)}
+.t{background:var(--s2);border:1px solid var(--ln);border-left:3px solid var(--ok);padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px #0008;animation:pop .25s;font-size:14px}.t.err{border-left-color:var(--bad)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}@keyframes grow{from{width:0}}@keyframes sh{to{background-position:-200%}}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.hd{display:none}
+.row{grid-template-columns:1fr auto auto;grid-template-areas:"who who ra" "crs age gr" "mk mk mk";gap:10px 14px;padding:16px}
+.who{grid-area:who}.ra{grid-area:ra}.crs{grid-area:crs}.age{grid-area:age;color:var(--mu)}.gr{grid-area:gr}.mk{grid-area:mk}.age:after{content:" yrs"}}
+@media(max-width:520px){.num{font-size:28px}.fg{grid-template-columns:1fr}.f.h{grid-column:auto}.top{padding-top:20px}.bar>*{flex:1 1 45%}.bar .find{flex-basis:100%}.pg{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><span class="logo" data-i="cap"></span><div><h1>Student records</h1><p>Enrolment, marks and grades in one place</p></div></div>
+ <div class="acts"><button class="pill" id="mode"><i></i><span></span></button><button class="ib" id="cfg" aria-label="Connection settings" data-i="sl"></button><button class="btn pri" id="add" data-i="plus"> Add student</button></div>
+</header>
+<section class="stats" id="stats"></section>
+<section class="bar">
+ <form class="find" id="find"><input class="inp" id="fid" placeholder="Find by student ID" aria-label="Student ID" autocomplete="off"><button class="btn">Find</button></form>
+ <input class="inp" id="fc" list="cl" placeholder="Filter by course" aria-label="Filter by course" autocomplete="off"><datalist id="cl"></datalist>
+ <select class="inp" id="fs" aria-label="Sort by"><option value="">Sort by ID</option><option value="name">Sort by name</option><option value="marks">Sort by marks</option><option value="age">Sort by age</option></select>
+ <button class="btn" id="fo">Ascending</button>
+ <select class="inp" id="fl" aria-label="Rows per page"><option>5</option><option selected>10</option><option>20</option><option>50</option></select>
+ <button class="ib" id="rf" aria-label="Refresh" data-i="rf"></button>
+</section>
+<section class="list" id="list" aria-live="polite"></section>
+<nav class="pg" id="pg" aria-label="Pagination"></nav>
+</div>
+
+<dialog id="dlg"><form id="sf" novalidate>
+ <header><h2 id="dt"></h2><button type="button" class="ib" data-x aria-label="Close" data-i="x"></button></header>
+ <div class="fg" id="fg"></div><p class="fe" id="ferr"></p>
+ <footer><button type="button" class="btn" data-x>Cancel</button><button class="btn pri" id="sv">Save</button></footer>
+</form></dialog>
+
+<dialog id="cd"><form method="dialog">
+ <header><h2>Delete student?</h2></header><p class="hint" id="cm"></p>
+ <footer><button type="button" class="btn" data-x>Keep student</button><button type="button" class="btn dng" id="cy">Delete student</button></footer>
+</form></dialog>
+
+<dialog id="sd"><form method="dialog">
+ <header><h2>Connection</h2><button type="button" class="ib" data-x aria-label="Close" data-i="x"></button></header>
+ 
+ <div class="fg" style="grid-template-columns:1fr"><label class="f"><span>FastAPI base URL</span><input class="inp" id="bu" placeholder="http://127.0.0.1:8000" autocomplete="off"></label></div>
+ <p class="hint" id="ch">Enter the address where your FastAPI server is running. The server must allow this page's origin through CORS.</p>
+ <footer><button type="button" class="btn" id="ct">Test connection</button><button type="button" class="btn pri" id="cs">Save</button></footer>
+</form></dialog>
+<div id="toasts"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ico=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+const I={cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',rf:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',sl:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',ed:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',tr:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'};
+$$('[data-i]').forEach(e=>e.innerHTML=ico(I[e.dataset.i])+e.innerHTML);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grade=m=>m>=90?'A+':m>=80?'A':m>=70?'B':m>=60?'C':'F';
+const GC={'A+':'#5fe0b7','A':'#7cc4ff','B':'#f3d27a','C':'#f4a26b','F':'#ff7a8e'};
+const S={ok:null,base:'http://127.0.0.1:8000',page:1,limit:10,sort:'',order:'asc',course:'',total:0,rows:[],courses:new Set(),tok:0};
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- validation (mirrors the Pydantic schemas) ---------- */
+function validate(d,create){const e={},has=k=>k in d;
+ if(create&&!String(d.id||'').trim())e.id='Student ID is required';
+ if(has('name')){const n=String(d.name).trim();if(!n)e.name='Name is required';else if(n.length>50)e.name='Use 50 characters or fewer';else if(!/^\p{L}+$/u.test(n.replace(/ /g,'')))e.name='Letters and spaces only'}
+ if(has('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))e.email='Enter a valid email address';
+ if(has('course')){const c=String(d.course).trim();if(!c)e.course='Course is required';else if(c.length>50)e.course='Use 50 characters or fewer'}
+ if(has('age')&&!(Number.isInteger(d.age)&&d.age>=0&&d.age<=100))e.age='Whole number, 0 to 100';
+ if(has('marks')&&!(Number.isInteger(d.marks)&&d.marks>=0&&d.marks<=100))e.marks='Whole number, 0 to 100';
+ return e}
+/* ---------- API layer ---------- */
+async function api(path,{method='GET',body,timeout=8000}={}){
+ 
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),timeout);let r;
+ try{r=await fetch(S.base.replace(/\/$/,'')+path,{method,signal:ac.signal,headers:body?{'Content-Type':'application/json'}:{},body:body&&JSON.stringify(body)})}
+ catch{throw{status:0,detail:`Can't reach ${S.base}. Check the server is running and CORS is enabled.`}}finally{clearTimeout(t)}
+ let d=null;try{d=await r.json()}catch{}
+ if(!r.ok)throw{status:r.status,detail:d?.detail??r.statusText};return d}
+function errInfo(e){const f={};let msg=e.detail;
+ if(Array.isArray(msg)){msg.forEach(x=>{f[x.loc[x.loc.length-1]]=x.msg.replace(/^Value error, /,'')});msg='Please fix the highlighted fields.'}
+ else if(typeof msg!=='string')msg='Something went wrong. Try again.';return{msg,f}}
+
+/* ---------- ui helpers ---------- */
+function toast(m,bad){const t=document.createElement('div');t.className='t'+(bad?' err':'');t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3600)}
+const hue=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)%360;
+const ini=n=>n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));
+
+/* ---------- data + render ---------- */
+async function load(){const tok=++S.tok;skeleton();
+ const q=new URLSearchParams({page:S.page,limit:S.limit,order:S.order});if(S.sort)q.set('sort_by',S.sort);if(S.course)q.set('course',S.course);
+ try{const d=await api('/student?'+q);if(tok!==S.tok)return;
+  const pages=Math.max(1,Math.ceil(d.total_student/S.limit));if(S.page>pages){S.page=pages;return load()}
+  S.total=d.total_student;status(true);S.rows=d.students.map(s=>({...s,grade:s.grade||grade(s.marks)}));S.rows.forEach(r=>S.courses.add(r.course));render()}
+ catch(e){if(tok!==S.tok)return;status(false);fail(e)}}
+function skeleton(){$('#list').innerHTML=head()+Array.from({length:Math.min(S.limit,5)},()=>`<div class="row"><div class="who"><span class="av sk"></span><div style="flex:1"><div class="sk" style="width:60%"></div></div></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div></div></div>`).join('')}
+function fail(e){$('#list').innerHTML=`<div class="msg"><h2>Couldn't load students</h2><p>${esc(errInfo(e).msg)}</p><button class="btn" id="retry">Try again</button><button class="btn" id="tod" style="margin-left:8px">Connection settings</button></div>`;
+ $('#retry').onclick=load;$('#tod').onclick=openCfg;S.total=0;$('#stats').innerHTML=stats([]);$('#pg').innerHTML=''}
+const head=()=>{const a=s=>S.sort===s?' on':'';const ar=s=>S.sort===s?(S.order==='asc'?' ↑':' ↓'):'';
+ return`<div class="row hd"><span class="${a('name').trim()}" data-s="name">Student${ar('name')}</span><span>Course</span><span data-s="age" class="${a('age').trim()}">Age${ar('age')}</span><span data-s="marks" class="${a('marks').trim()}">Marks${ar('marks')}</span><span>Grade</span><span></span></div>`};
+function stats(r){const n=r.length,avg=n?Math.round(r.reduce((a,s)=>a+s.marks,0)/n):'–',top=n?r.reduce((a,s)=>s.marks>a.marks?s:a):null,pass=n?Math.round(r.filter(s=>s.marks>=60).length/n*100):'–';
+ const dist=Object.keys(GC).map(g=>`<b title="${g}: ${r.filter(s=>s.grade===g).length}" style="flex:${r.filter(s=>s.grade===g).length};background:${GC[g]}"></b>`).join('');
+ return`<div class="card"><small>${S.course?'Matching students':'Total students'}</small><div class="num">${S.total}</div><em>across all pages</em></div>
+ <div class="card"><small>Average mark</small><div class="num">${avg}</div><em>this page</em></div>
+ <div class="card"><small>Top mark</small><div class="num">${top?top.marks:'–'}</div><em>${top?esc(top.name):'this page'}</em></div>
+ <div class="card"><small>Passing rate</small><div class="num">${pass}${n?'%':''}</div><div class="dist">${n?dist:''}</div></div>`}
+function render(){$('#stats').innerHTML=stats(S.rows);
+ $('#cl').innerHTML=[...S.courses].map(c=>`<option value="${esc(c)}">`).join('');
+ const fo=$('#fo');fo.textContent=S.order==='asc'?'Ascending':'Descending';
+ if(!S.rows.length){$('#list').innerHTML=`<div class="msg"><h2>${S.course?'No students in that course':'No students yet'}</h2><p>${S.course?'Course names must match exactly (case is ignored).':'Add your first student to get started.'}</p><button class="btn ${S.course?'':'pri'}" id="em">${S.course?'Clear filter':'Add student'}</button></div>`;
+  $('#em').onclick=()=>S.course?($('#fc').value=S.course='',S.page=1,load()):openForm();$('#pg').innerHTML='';return}
+ $('#list').innerHTML=head()+S.rows.map((s,i)=>{const h=hue(s.id+s.name),c=GC[s.grade];
+  return`<div class="row" style="--i:${i}"><div class="who"><span class="av" style="background:hsl(${h} 55% 24%);color:hsl(${h} 90% 82%)">${esc(ini(s.name))}</span><div><b>${esc(s.name)}</b><small>${esc(s.id)} · ${esc(s.email)}</small></div></div>
+  <span class="crs" title="${esc(s.course)}">${esc(s.course)}</span><span class="age">${s.age}</span>
+  <div class="mk"><b>${s.marks}</b><div class="tr"><i style="width:${s.marks}%;background:linear-gradient(90deg,${c}99,${c})"></i></div></div>
+  <span class="gr" style="background:${c}22;color:${c}">${s.grade}</span>
+  <div class="ra"><button class="ib" data-e="${i}" aria-label="Edit ${esc(s.name)}">${ico(I.ed)}</button><button class="ib d" data-d="${i}" aria-label="Delete ${esc(s.name)}">${ico(I.tr)}</button></div></div>`}).join('');
+ pager()}
+function pager(){const pages=Math.max(1,Math.ceil(S.total/S.limit)),p=S.page,a=(p-1)*S.limit+1,b=Math.min(p*S.limit,S.total);
+ const set=new Set([1,pages,p-1,p,p+1].filter(x=>x>=1&&x<=pages)),ns=[...set].sort((x,y)=>x-y);let out='',last=0;
+ ns.forEach(n=>{if(n-last>1)out+='<span style="align-self:center">…</span>';out+=`<button class="btn ${n===p?'on':''}" data-p="${n}" ${n===p?'aria-current="page"':''}>${n}</button>`;last=n});
+ $('#pg').innerHTML=`<span>Showing ${a}–${b} of ${S.total}</span><div class="pn"><button class="btn" data-p="${p-1}" ${p<=1?'disabled':''}>Previous</button>${out}<button class="btn" data-p="${p+1}" ${p>=pages?'disabled':''}>Next</button></div>`}
+
+/* ---------- form ---------- */
+const F=[['id','Student ID','text',''],['name','Full name','text',''],['email','Email','email','w'],['course','Course','text','w'],['age','Age','number',''],['marks','Marks (0–100)','number','']];
+$('#fg').innerHTML=F.map(([k,l,t,w])=>`<label class="f ${w}"><span>${l}</span><input class="inp" name="${k}" type="${t}" ${t==='number'?'min="0" max="100" step="1" inputmode="numeric"':''} autocomplete="off"><em></em></label>`).join('');
+let editing=null;
+function openForm(s){editing=s||null;const f=$('#sf');$('#dt').textContent=s?'Edit student':'Add student';$('#sv').textContent=s?'Save changes':'Add student';$('#ferr').textContent='';
+ F.forEach(([k])=>{const i=f.elements[k];i.value=s?s[k]:'';i.disabled=!!s&&k==='id';i.classList.remove('bad');i.nextElementSibling.textContent=''});
+ $('#dlg').showModal();setTimeout(()=>f.elements[s?'name':'id'].focus(),30)}
+function showErrs(e){F.forEach(([k])=>{const i=$('#sf').elements[k],m=e[k]||'';i.classList.toggle('bad',!!m);i.nextElementSibling.textContent=m})}
+$('#sf').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,g=k=>f.elements[k].value.trim(),n=k=>g(k)===''?NaN:Number(g(k));
+ const full={name:g('name').replace(/\s+/g,' '),email:g('email'),course:g('course'),age:n('age'),marks:n('marks')};if(!editing)full.id=g('id');
+ const e=validate(full,!editing);showErrs(e);if(Object.keys(e).length){$('#ferr').textContent='Please fix the highlighted fields.';f.querySelector('.bad')?.focus();return}
+ $('#ferr').textContent='';let btn=$('#sv');btn.disabled=true;
+ try{if(editing){const diff={};for(const k in full)if(String(full[k])!==String(editing[k]))diff[k]=full[k];
+   if(!Object.keys(diff).length){toast('No changes to save');$('#dlg').close();return}
+   await api('/update/'+encodeURIComponent(editing.id),{method:'PUT',body:diff});toast('Student updated')}
+  else{await api('/create',{method:'POST',body:full});toast('Student added')}
+  $('#dlg').close();load()}
+ catch(x){const{msg,f:fe}=errInfo(x);showErrs(fe);$('#ferr').textContent=msg;if(x.status===0)toast(msg,1)}
+ finally{btn.disabled=false}});
+
+/* ---------- delete ---------- */
+let delTarget=null;
+function askDelete(s){delTarget=s;$('#cm').textContent=`${s.name} (${s.id}) will be permanently removed. This can't be undone.`;$('#cd').showModal()}
+$('#cy').onclick=async()=>{const s=delTarget,b=$('#cy');b.disabled=true;
+ try{await api('/delete/'+encodeURIComponent(s.id),{method:'DELETE'});$('#cd').close();toast('Student deleted');if(S.rows.length===1&&S.page>1)S.page--;load()}
+ catch(x){toast(errInfo(x).msg,1);$('#cd').close()}finally{b.disabled=false}};
+
+/* ---------- connection ---------- */
+function status(ok){const m=$('#mode');m.className='pill '+(ok?'live':ok===null?'':'off');m.querySelector('span').textContent=ok?'Connected':ok===null?'Connecting…':'Offline'}
+function openCfg(){$('#bu').value=S.base;$('#sd').showModal();setTimeout(()=>$('#bu').focus(),30)}
+const norm=u=>u.trim().replace(/\/+$/,'')||S.base;
+$('#ct').onclick=async()=>{const b=$('#ct'),ob=S.base;b.disabled=true;S.base=norm($('#bu').value);
+ try{await api('/student?limit=1',{timeout:4000});toast('Connected to your API')}catch(e){toast(errInfo(e).msg,1)}finally{S.base=ob;b.disabled=false}};
+$('#cs').onclick=()=>{S.base=norm($('#bu').value);store.set('sr_base',S.base);$('#sd').close();S.page=1;S.courses.clear();load()};
+$('#bu').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#cs').click()}};
+
+/* ---------- events ---------- */
+$('#add').onclick=()=>openForm();$('#cfg').onclick=openCfg;$('#mode').onclick=openCfg;$('#rf').onclick=()=>{load();toast('Refreshed')};
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-e],[data-d],[data-s]');if(!b)return;
+ if(b.dataset.e)openForm(S.rows[b.dataset.e]);else if(b.dataset.d)askDelete(S.rows[b.dataset.d]);
+ else{const s=b.dataset.s;if(S.sort===s)S.order=S.order==='asc'?'desc':'asc';else{S.sort=s;S.order='asc'}$('#fs').value=S.sort;S.page=1;load()}});
+$('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;S.page=+b.dataset.p;load();scrollTo({top:0,behavior:'smooth'})});
+$('#fs').onchange=e=>{S.sort=e.target.value;S.page=1;load()};
+$('#fo').onclick=()=>{S.order=S.order==='asc'?'desc':'asc';S.page=1;load()};
+$('#fl').onchange=e=>{S.limit=+e.target.value;S.page=1;load()};
+let dt;$('#fc').oninput=e=>{clearTimeout(dt);dt=setTimeout(()=>{S.course=e.target.value.trim();S.page=1;load()},350)};
+$('#find').onsubmit=async e=>{e.preventDefault();const id=$('#fid').value.trim();if(!id)return toast('Enter a student ID first',1);
+ try{const s=await api('/student/'+encodeURIComponent(id));openForm({...s,grade:s.grade||grade(s.marks)})}catch(x){toast(errInfo(x).msg,1)}};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)||$$('dialog[open]').length)return;
+ if(e.key==='n'){e.preventDefault();openForm()}if(e.key==='/'){e.preventDefault();$('#fid').focus()}});
+
+/* ---------- boot ---------- */
+const sb=store.get('sr_base');
+if(sb)S.base=sb;else if(location.protocol.startsWith('http')&&location.port==='8000')S.base=location.origin;
+status(null);load();
+</script>
+</body>
+</html>
